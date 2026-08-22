@@ -1,0 +1,46 @@
+
+flowchart TD
+
+    USER[User / Developer]
+
+    PM[Project Manager Agent]
+    TOOL[Project Management Tool]
+    SE[Software Engineer Agent]
+    TESTER[Tester Agent]
+
+    RAG[RAG Pipeline]
+    FAISS[FAISS Vector Database]
+    HYBRID[Hybrid Search]
+
+    API[FastAPI Backend]
+    HR[HR Management API]
+
+    LOG[Logging and Monitoring]
+    EVAL[Evaluation Framework]
+
+    DOCKER[Docker Container]
+
+    USER --> PM
+    PM --> TOOL
+    TOOL --> SE
+
+    SE --> RAG
+    TESTER --> RAG
+
+    RAG --> HYBRID
+    HYBRID --> FAISS
+    FAISS --> RAG
+
+    SE --> API
+    API --> HR
+    HR --> TESTER
+
+    TESTER -->|PASS| EVAL
+    TESTER -->|FAIL| SE
+
+    PM --> LOG
+    SE --> LOG
+    TESTER --> LOG
+    API --> LOG
+
+    API --> DOCKER
